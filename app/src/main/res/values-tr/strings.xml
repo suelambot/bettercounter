@@ -75,7 +75,7 @@
     <string name="average_mode_first_to_now">İlk kayıt ile şimdi arasındaki ortalama</string>
     <string name="regex_search">Düzenli ifadelerle arama</string>
     <string name="regex_search_description">Sayaç adlarını düzenli ifadelerle filtrele.</string>
-    <string name="regex_search_error">Geçersiz düzenli ifade: %1$s</string>
+    <string name="regex_search_error">Geçersiz düzenli ifade</string>
     <string name="search">Filtrele</string>
     <string name="first_hour_of_day_title">Günün ilk saati</string>
     <string name="first_hour_of_day_text">Gün %s\'te başlar</string>

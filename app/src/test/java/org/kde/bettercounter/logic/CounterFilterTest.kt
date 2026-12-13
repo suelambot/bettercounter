@@ -1,7 +1,6 @@
 package org.kde.bettercounter.logic
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CounterFilterTest {
@@ -50,7 +49,7 @@ class CounterFilterTest {
     fun invalidRegexKeepsLastValidFilterUntilCorrected() {
         filter.update("Tea", regexEnabled = true)
         val result = filter.update("Coffee(", regexEnabled = true)
-        assertTrue(result is CounterFilter.Update.Invalid && result.description.isNotBlank())
+        assertEquals(CounterFilter.Update.Invalid, result)
         assertEquals(listOf("Tea"), filter.filter(counters))
         filter.update("Coffee( morning)", regexEnabled = true)
         assertEquals(listOf("Coffee morning"), filter.filter(counters))

@@ -153,15 +153,10 @@ class EntryListViewAdapter(
         listObserver.cancelFilter()
     }
 
-    fun applyFilter(query: String, regexEnabled: Boolean = false): String? {
-        return when (val update = counterFilter.update(query, regexEnabled)) {
-            is CounterFilter.Update.Invalid -> update.description
-            CounterFilter.Update.Unchanged -> null
-            CounterFilter.Update.Changed -> {
-                refreshFilter()
-                null
-            }
-        }
+    fun applyFilter(query: String, regexEnabled: Boolean = false): Boolean {
+        val update = counterFilter.update(query, regexEnabled)
+        if (update == CounterFilter.Update.Changed) refreshFilter()
+        return update != CounterFilter.Update.Invalid
     }
 
     private fun refreshFilter() {

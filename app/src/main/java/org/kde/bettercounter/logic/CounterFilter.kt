@@ -6,7 +6,7 @@ internal class CounterFilter {
     sealed interface Update {
         object Changed : Update
         object Unchanged : Update
-        class Invalid(val description: String) : Update
+        object Invalid : Update
     }
 
     private var query = ""
@@ -21,8 +21,8 @@ internal class CounterFilter {
         // Commit the new filter only after compilation succeeds.
         val pattern = try {
             if (useRegex) Regex(query) else null
-        } catch (error: PatternSyntaxException) {
-            return Update.Invalid(error.description)
+        } catch (_: PatternSyntaxException) {
+            return Update.Invalid
         }
         this.query = query
         regex = pattern

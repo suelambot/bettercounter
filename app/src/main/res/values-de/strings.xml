@@ -75,7 +75,7 @@
     <string name="average_mode_first_to_now">Durchschnitt zwischen erstem Eintrag und jetzt</string>
     <string name="regex_search">Suche mit regulären Ausdrücken</string>
     <string name="regex_search_description">Zählernamen mit regulären Ausdrücken filtern.</string>
-    <string name="regex_search_error">Ungültiger regulärer Ausdruck: %1$s</string>
+    <string name="regex_search_error">Ungültiger regulärer Ausdruck</string>
     <string name="search">Filter</string>
     <string name="first_hour_of_day_title">Erste Stunde des Tages</string>
     <string name="first_hour_of_day_text">Der Tag beginnt um %s</string>

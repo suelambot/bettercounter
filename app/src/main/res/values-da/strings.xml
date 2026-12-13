@@ -75,7 +75,7 @@
     <string name="average_mode_first_to_now">Gennemsnit mellem første indtastning og nu</string>
     <string name="regex_search">Søgning med regulære udtryk</string>
     <string name="regex_search_description">Filtrer tællernavne med regulære udtryk.</string>
-    <string name="regex_search_error">Ugyldigt regulært udtryk: %1$s</string>
+    <string name="regex_search_error">Ugyldigt regulært udtryk</string>
     <string name="search">Filtrer</string>
     <string name="first_hour_of_day_title">Dagens første time</string>
     <string name="first_hour_of_day_text">Dagen starter kl. %s</string>

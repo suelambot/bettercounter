@@ -292,10 +292,9 @@ class MainActivity : AppCompatActivity() {
     private fun filterCounters(query: String) {
         regexErrorJob?.cancel()
         binding.regexError.visibility = View.GONE
-        val error = entryViewAdapter.applyFilter(query, regexSearchEnabled) ?: return
+        if (entryViewAdapter.applyFilter(query, regexSearchEnabled)) return
         regexErrorJob = lifecycleScope.launch {
             delay(400)
-            binding.regexError.text = getString(R.string.regex_search_error, error)
             binding.regexError.visibility = View.VISIBLE
         }
     }
