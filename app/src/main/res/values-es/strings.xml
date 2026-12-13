@@ -61,6 +61,13 @@
     <string name="goal">Objetivo</string>
     <string name="decrease_goal">Reducir objetivo</string>
     <string name="increase_goal">Aumentar objetivo</string>
+    <string name="repetitions">Repeticiones</string>
+    <string name="repetitions_description">Número de veces que se debe alcanzar el objetivo.</string>
+    <string name="repetitions_progress">Repeticiones, %1$d de %2$d</string>
+    <string name="repetitions_complete">Objetivo de repeticiones alcanzado, %1$d de %2$d</string>
+    <string name="decrease_repetitions">Reducir repeticiones</string>
+    <string name="increase_repetitions">Aumentar repeticiones</string>
+    <string name="invalid_goal_number">Introduce un número entre 1 y %1$d.</string>
     <string name="tutorial_change_graph_interval">Pulsar para cambiar el intervalo de tiempo</string>
     <string name="settings">Ajustes</string>
     <string name="export_settings">Exportación automática</string>

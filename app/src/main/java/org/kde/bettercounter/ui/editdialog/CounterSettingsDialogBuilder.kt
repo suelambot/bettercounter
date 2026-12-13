@@ -9,6 +9,7 @@ import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.AccessibilityDelegateCompat
@@ -33,10 +34,10 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
     private val colorAdapter = ColorAdapter(context)
     private var onSaveListener: (counterMetadata: CounterMetadata) -> Unit = { _ -> }
     private var previousName: String? = null
-    private var goal = 0
+    private val goal get() = binding.goalInput.text.toString().toIntOrNull() ?: 0
 
     init {
-        builder.setView(binding.root)
+        builder.setView(ScrollView(context).apply { addView(binding.root) })
 
         binding.spinnerInterval.adapter = intervalAdapter
 
@@ -84,27 +85,10 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
         binding.colorpicker.adapter = colorAdapter
         binding.colorpicker.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        binding.goalInputBox.setStartIconOnClickListener {
-            if (goal > 0) {
-                goal -= 1
-                updateGoalText()
-            }
-        }
-        binding.goalInputBox.setEndIconOnClickListener {
-            goal += 1
-            updateGoalText()
-        }
-
+        configureNumberInput(binding.goalInputBox)
+        configureNumberInput(binding.repetitionsInputBox)
         binding.goalInput.addTextChangedListener {
-            goal = it.toString().toIntOrNull() ?: 0
-            if (goal == 0) {
-                it?.clear()
-            }
-            binding.goalInput.isCursorVisible = binding.goalInput.hasFocus() && (goal != 0)
-        }
-
-        binding.goalInput.setOnFocusChangeListener { _, hasFocus ->
-            binding.goalInput.isCursorVisible = hasFocus && (goal != 0)
+            binding.repetitionsInputBox.visibility = if (goal > 0) View.VISIBLE else View.GONE
         }
 
         builder.setPositiveButton(R.string.save, null)
@@ -138,11 +122,32 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
         })
     }
 
-    private fun updateGoalText() {
-        if (goal > 0) {
-            binding.goalInput.setText(goal.toString())
-        } else {
-            binding.goalInput.text?.clear() // will show the hint, which is "Ø"
+    private fun configureNumberInput(box: TextInputLayout) {
+        val input = requireNotNull(box.editText)
+        fun value() = input.text.toString().toIntOrNull() ?: 0
+
+        box.setStartIconOnClickListener {
+            val current = value()
+            if (current == 1) input.setText("")
+            else if (current > 1) input.setText((current - 1).toString())
+        }
+        box.setEndIconOnClickListener {
+            val current = value()
+            if (current < Int.MAX_VALUE && box.error == null) input.setText((current + 1).toString())
+        }
+        input.addTextChangedListener { text ->
+            val number = text.toString().toIntOrNull()
+            if (number == 0) {
+                text?.clear()
+                return@addTextChangedListener
+            }
+            box.error = if (!text.isNullOrEmpty() && (number == null || number < 0)) {
+                context.getString(R.string.invalid_goal_number, Int.MAX_VALUE)
+            } else null
+            input.isCursorVisible = input.hasFocus() && !text.isNullOrEmpty()
+        }
+        input.setOnFocusChangeListener { _, hasFocus ->
+            input.isCursorVisible = hasFocus && !input.text.isNullOrEmpty()
         }
     }
 
@@ -150,7 +155,6 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
         builder.setTitle(R.string.add_counter)
         binding.fakeSpinnerInterval.setText(Interval.DEFAULT.toHumanReadableResourceId())
         binding.spinnerInterval.setSelection(intervalAdapter.positionOf(Interval.DEFAULT))
-        updateGoalText()
         return this
     }
 
@@ -163,8 +167,10 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
         binding.fakeSpinnerInterval.setText(counter.interval.toHumanReadableResourceId())
         binding.spinnerInterval.setSelection(intervalAdapter.positionOf(counter.interval))
         colorAdapter.selectedColor = counter.color
-        goal = counter.goal
-        updateGoalText()
+        if (counter.hasGoal()) {
+            binding.goalInput.setText(counter.goal.toString())
+            counter.repetitions?.takeIf { it > 0 }?.let { binding.repetitionsInput.setText(it.toString()) }
+        }
         return this
     }
 
@@ -192,6 +198,8 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
                 name.isBlank() -> {
                     binding.nameEdit.error = context.getString(R.string.name_cant_be_blank)
                 }
+                binding.goalInputBox.error != null -> binding.goalInput.requestFocus()
+                goal > 0 && binding.repetitionsInputBox.error != null -> binding.repetitionsInput.requestFocus()
                 name != previousName && viewModel.counterExists(name) -> {
                     binding.nameEdit.error = context.getString(R.string.already_exists)
                 }
@@ -202,6 +210,8 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
                             intervalAdapter.itemAt(binding.spinnerInterval.selectedItemPosition),
                             goal,
                             colorAdapter.selectedColor,
+                            repetitions = binding.repetitionsInput.text.toString().toIntOrNull()
+                                ?.takeIf { goal > 0 && it > 0 },
                         )
                     )
                     dialog.dismiss()

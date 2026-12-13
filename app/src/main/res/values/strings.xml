@@ -61,6 +61,13 @@
     <string name="goal">Goal</string>
     <string name="decrease_goal">Decrease goal</string>
     <string name="increase_goal">Increase goal</string>
+    <string name="repetitions">Repetitions</string>
+    <string name="repetitions_description">Number of times to reach the goal.</string>
+    <string name="repetitions_progress">Repetitions, %1$d of %2$d</string>
+    <string name="repetitions_complete">Repetition goal reached, %1$d of %2$d</string>
+    <string name="decrease_repetitions">Decrease repetitions</string>
+    <string name="increase_repetitions">Increase repetitions</string>
+    <string name="invalid_goal_number">Enter a number from 1 to %1$d.</string>
     <string name="settings">Settings</string>
     <string name="export_settings">Auto-export</string>
     <string name="auto_export">Auto-export when a counter changes</string>

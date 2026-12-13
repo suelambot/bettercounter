@@ -61,6 +61,13 @@
     <string name="goal">Cíl</string>
     <string name="decrease_goal">Snížit cíl</string>
     <string name="increase_goal">Zvýšit cíl</string>
+    <string name="repetitions">Opakování</string>
+    <string name="repetitions_description">Kolikrát je třeba dosáhnout cíle.</string>
+    <string name="repetitions_progress">Opakování, %1$d z %2$d</string>
+    <string name="repetitions_complete">Cílový počet opakování dosažen, %1$d z %2$d</string>
+    <string name="decrease_repetitions">Snížit počet opakování</string>
+    <string name="increase_repetitions">Zvýšit počet opakování</string>
+    <string name="invalid_goal_number">Zadejte číslo od 1 do %1$d.</string>
     <string name="settings">Nastavení</string>
     <string name="export_settings">Automatický export</string>
     <string name="auto_export">Automatický export při změně počítadla</string>

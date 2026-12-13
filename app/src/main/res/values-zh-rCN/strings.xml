@@ -59,6 +59,13 @@
     <string name="goal">目标次数</string>
     <string name="decrease_goal">减少目标次数</string>
     <string name="increase_goal">增加目标次数</string>
+    <string name="repetitions">重复次数</string>
+    <string name="repetitions_description">需要达到目标的次数。</string>
+    <string name="repetitions_progress">已重复 %1$d 次，目标为 %2$d 次</string>
+    <string name="repetitions_complete">已达到重复目标，已重复 %1$d 次，目标为 %2$d 次</string>
+    <string name="decrease_repetitions">减少重复次数</string>
+    <string name="increase_repetitions">增加重复次数</string>
+    <string name="invalid_goal_number">请输入 1 到 %1$d 之间的整数。</string>
     <string name="tutorial_change_graph_interval">点击可更改时间间隔</string>
     <string name="settings">设置</string>
     <string name="export_settings">自动导出</string>

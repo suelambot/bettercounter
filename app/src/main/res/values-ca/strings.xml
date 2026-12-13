@@ -61,6 +61,13 @@
     <string name="goal">Objectiu</string>
     <string name="decrease_goal">Redueix l\'objectiu</string>
     <string name="increase_goal">Augmenta l\'objectiu</string>
+    <string name="repetitions">Repeticions</string>
+    <string name="repetitions_description">Nombre de vegades que cal assolir l’objectiu.</string>
+    <string name="repetitions_progress">Repeticions, %1$d de %2$d</string>
+    <string name="repetitions_complete">Objectiu de repeticions assolit, %1$d de %2$d</string>
+    <string name="decrease_repetitions">Redueix les repeticions</string>
+    <string name="increase_repetitions">Augmenta les repeticions</string>
+    <string name="invalid_goal_number">Introduïu un nombre entre 1 i %1$d.</string>
     <string name="tutorial_change_graph_interval">Premeu per canviar l\'interval de temps</string>
     <string name="settings">Preferències</string>
     <string name="export_settings">Exportació automàtica</string>

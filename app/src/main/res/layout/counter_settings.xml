@@ -123,6 +123,44 @@
         </com.google.android.material.textfield.TextInputLayout>
 
     </LinearLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/repetitionsInputBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:hintAnimationEnabled="false"
+        app:expandedHintEnabled="false"
+        android:hint="@string/repetitions"
+        android:layout_marginTop="6dp"
+        android:visibility="gone"
+        app:helperText="@string/repetitions_description"
+        android:labelFor="@id/repetitionsInput"
+        app:startIconDrawable="@drawable/ic_minusone"
+        app:endIconDrawable="@drawable/ic_plusone"
+        app:endIconMode="custom"
+        app:startIconContentDescription="@string/decrease_repetitions"
+        app:endIconContentDescription="@string/increase_repetitions"
+        app:boxStrokeWidthFocused="1dp"
+        app:boxStrokeWidth="1dp"
+        app:boxStrokeColor="@color/outlinebox"
+        app:hintTextColor="@color/outlinebox"
+        android:textColorHint="@color/outlinebox"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox" >
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/repetitionsInput"
+            android:textAlignment="center"
+            android:inputType="number"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="No"
+            android:text=""
+            android:hint="Ø"
+            android:importantForAutofill="no"
+            tools:ignore="HardcodedText" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/colorpicker"
         android:layout_width="match_parent"

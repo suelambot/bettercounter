@@ -1,0 +1,7 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Match ic_time's height while preserving ic_check's 26:22 aspect ratio. -->
+    <item
+        android:width="15.7dp"
+        android:height="13.3dp"
+        android:drawable="@drawable/ic_check" />
+</layer-list>

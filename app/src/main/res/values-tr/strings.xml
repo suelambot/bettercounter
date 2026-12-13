@@ -60,6 +60,13 @@
     <string name="goal">Hedef</string>
     <string name="decrease_goal">Hedefi azalt</string>
     <string name="increase_goal">Hedefi artır</string>
+    <string name="repetitions">Tekrar sayısı</string>
+    <string name="repetitions_description">Hedefe kaç kez ulaşılacağı.</string>
+    <string name="repetitions_progress">Tekrar sayısı, hedef %2$d, tamamlanan %1$d</string>
+    <string name="repetitions_complete">Tekrar hedefine ulaşıldı, hedef %2$d, tamamlanan %1$d</string>
+    <string name="decrease_repetitions">Tekrar sayısını azalt</string>
+    <string name="increase_repetitions">Tekrar sayısını artır</string>
+    <string name="invalid_goal_number">1 ile %1$d arasında bir sayı girin.</string>
     <string name="tutorial_change_graph_interval">Zaman aralığını değiştirmek için dokunun</string>
     <string name="settings">Ayarlar</string>
     <string name="export_settings">Otomatik dışa aktarma</string>

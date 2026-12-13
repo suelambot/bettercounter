@@ -13,6 +13,7 @@ class EntryBinding {
     val draggableArea: View
     val nameText: TextView
     val countText: TextView
+    val repetitionsText: TextView
     val timestampText: BetterRelativeTimeTextView
 
     constructor(b: CompactFragmentEntryBinding) {
@@ -21,7 +22,8 @@ class EntryBinding {
         increaseButton = b.increaseButton;
         draggableArea = b.draggableArea
         nameText = b.nameText;
-        countText = b.countText;
+        countText = b.progress.countText
+        repetitionsText = b.progress.repetitionsText
         timestampText = b.timestampText
     }
 
@@ -31,7 +33,8 @@ class EntryBinding {
         increaseButton = b.increaseButton;
         draggableArea = b.draggableArea
         nameText = b.nameText;
-        countText = b.countText;
+        countText = b.progress.countText
+        repetitionsText = b.progress.repetitionsText
         timestampText = b.timestampText
     }
 }

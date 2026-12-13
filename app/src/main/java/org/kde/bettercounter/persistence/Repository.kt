@@ -73,6 +73,7 @@ class Repository(
             remove(colorKey)
             remove(intervalKey)
             remove(goalKey)
+            remove(repetitionsKey(name))
         }
     }
 
@@ -84,6 +85,7 @@ class Repository(
             putInt(colorKey, counter.color.colorInt)
             putString(intervalKey, counter.interval.toString())
             putInt(goalKey, counter.goal)
+            putRepetitions(counter)
         }
     }
 
@@ -101,6 +103,7 @@ class Repository(
             color = color,
             interval = interval,
             goal = goal,
+            repetitions = sharedPref.getRepetitions(name, goal),
             lastIntervalCount = entryDao.getCountInRange(name, intervalStartDate.time, intervalEndDate.time),
             totalCount = entryDao.getCount(name),
             leastRecent = entryDao.getFirstDate(name),

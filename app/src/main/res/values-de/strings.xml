@@ -60,6 +60,13 @@
     <string name="goal">Ziel</string>
     <string name="decrease_goal">Ziel verringern</string>
     <string name="increase_goal">Ziel erhöhen</string>
+    <string name="repetitions">Wiederholungen</string>
+    <string name="repetitions_description">Wie oft das Ziel erreicht werden soll.</string>
+    <string name="repetitions_progress">Wiederholungen, %1$d von %2$d</string>
+    <string name="repetitions_complete">Wiederholungsziel erreicht, %1$d von %2$d</string>
+    <string name="decrease_repetitions">Wiederholungen verringern</string>
+    <string name="increase_repetitions">Wiederholungen erhöhen</string>
+    <string name="invalid_goal_number">Geben Sie eine Zahl zwischen 1 und %1$d ein.</string>
     <string name="tutorial_change_graph_interval">Tippen Sie, um das Zeitintervall zu ändern</string>
     <string name="settings">Einstellungen</string>
     <string name="export_settings">Automatischer Export</string>

@@ -428,6 +428,7 @@ class MainActivity : AppCompatActivity() {
                     counter.interval = newCounterMetadata.interval
                     counter.color = newCounterMetadata.color
                     counter.goal = newCounterMetadata.goal
+                    counter.repetitions = newCounterMetadata.repetitions
                 }
                 .setOnDismissListener {
                     binding.fab.visibility = View.VISIBLE

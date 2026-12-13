@@ -60,6 +60,13 @@
     <string name="goal">Mål</string>
     <string name="decrease_goal">Sænk mål</string>
     <string name="increase_goal">Øg mål</string>
+    <string name="repetitions">Gentagelser</string>
+    <string name="repetitions_description">Antal gange målet skal nås.</string>
+    <string name="repetitions_progress">Gentagelser, %1$d af %2$d</string>
+    <string name="repetitions_complete">Målet for gentagelser er nået, %1$d af %2$d</string>
+    <string name="decrease_repetitions">Færre gentagelser</string>
+    <string name="increase_repetitions">Flere gentagelser</string>
+    <string name="invalid_goal_number">Indtast et tal fra 1 til %1$d.</string>
     <string name="tutorial_change_graph_interval">Tryk for at ændre tidsintervallet</string>
     <string name="settings">Indstillinger</string>
     <string name="export_settings">Automatisk eksport</string>

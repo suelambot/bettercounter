@@ -5,4 +5,5 @@ data class CounterMetadata(
     val interval: Interval,
     val goal: Int,
     val color: CounterColor,
+    val repetitions: Int? = null,
 )

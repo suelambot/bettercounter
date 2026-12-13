@@ -12,7 +12,14 @@ class CounterSummary(
     val totalCount: Int,
     val leastRecent: Date?,
     val mostRecent: Date?,
+    var repetitions: Int? = null,
 ) {
+    val repetitionProgress: RepetitionProgress?
+        get() {
+            val cycles = repetitions?.takeIf { it > 0 && goal > 0 } ?: return null
+            return RepetitionProgress(lastIntervalCount, goal, cycles)
+        }
+
     fun latestBetweenNowAndMostRecentEntry(now: Date = Calendar.getInstance().time): Date {
         val lastEntry = mostRecent
         return if (lastEntry != null && lastEntry > now) lastEntry else now
@@ -33,4 +40,14 @@ class CounterSummary(
             append(goal)
         }
     }
+}
+
+class RepetitionProgress internal constructor(count: Int, goal: Int, val repetitions: Int) {
+    val cycleProgress = count % goal
+    val completedRepetitions = count / goal
+    val totalTarget = goal.toLong() * repetitions
+    val cycleComplete = count > 0 && cycleProgress == 0
+    val repetitionsComplete = count >= totalTarget
+    val cycleText = "$cycleProgress/$goal"
+    val repetitionsText = "$completedRepetitions/$repetitions"
 }
