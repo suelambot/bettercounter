@@ -23,13 +23,16 @@ import org.kde.bettercounter.persistence.CounterSummary
 import org.kde.bettercounter.persistence.Tutorial
 import org.kde.bettercounter.logic.CounterFilter
 import org.kde.bettercounter.logic.DataAggregation
+import org.kde.bettercounter.logic.VirtualFolders
+import org.kde.bettercounter.logic.activeFolder
+import org.kde.bettercounter.logic.reorderVisibleCounters
 import java.util.Calendar
-import java.util.Collections
 import java.util.Date
 
 class EntryListViewAdapter(
     private val activity: MainActivity,
     private val viewModel: MainActivityViewModel,
+    initialPath: List<String>,
     private val listObserver: EntryListObserver,
 ) : RecyclerView.Adapter<EntryViewHolder>(), DragAndSwipeTouchHelper.ListGesturesCallback {
 
@@ -39,6 +42,8 @@ class EntryListViewAdapter(
         fun onItemSelected(position: Int, counter: CounterSummary)
         fun onSelectedItemUpdated(position: Int, counter: CounterSummary)
         fun onItemAdded(position: Int)
+        fun onNavigate()
+        fun onFolderChanged(title: String?, canGoUp: Boolean)
         fun cancelFilter()
     }
 
@@ -52,6 +57,37 @@ class EntryListViewAdapter(
     private var counters: MutableList<String> = mutableListOf()
     private var filteredCounters: MutableList<String> = mutableListOf()
     private val counterFilter = CounterFilter()
+
+    private var folders = viewModel.folderSeparator()?.let { VirtualFolders(it, initialPath) }
+    private val activeFolder get() = counterFilter.activeFolder(folders)
+    val newCounterPrefix get() = activeFolder?.counterPrefix.orEmpty()
+    val folderPath get() = folders?.path.orEmpty()
+    internal val folderAdapter = FolderAdapter { name ->
+        activeFolder?.open(name)
+        navigate()
+    }
+
+    fun goUp() {
+        activeFolder?.up()
+        navigate()
+    }
+
+    fun updateFolderSettings() {
+        val separator = viewModel.folderSeparator()
+        if (separator == folders?.separator) return
+        folders = separator?.let { VirtualFolders(it) }
+        navigate()
+    }
+
+    private fun navigate() {
+        clearItemSelected()
+        refreshFilter()
+        listObserver.onNavigate()
+    }
+
+    fun displayName(name: String) = activeFolder?.displayName(name) ?: name
+
+    private fun listPosition(name: String) = folderAdapter.itemCount + filteredCounters.indexOf(name)
 
     override fun getItemCount(): Int = filteredCounters.size
 
@@ -75,7 +111,7 @@ class EntryListViewAdapter(
                         if (position >= 0) {
                             notifyItemChanged(position, Unit)
                             if (currentSelectedCounterName == it.name) {
-                                listObserver.onSelectedItemUpdated(position, it)
+                                listObserver.onSelectedItemUpdated(folderAdapter.itemCount + position, it)
                             }
                         }
                     }
@@ -97,11 +133,15 @@ class EntryListViewAdapter(
                 activity.runOnUiThread {
                     cancelFilter()
                     counters.add(counterName)
-                    filteredCounters.add(counterName)
-                    val position = counters.size - 1
-                    notifyItemInserted(position)
+                    if (folders == null) {
+                        filteredCounters.add(counterName)
+                        notifyItemInserted(filteredCounters.lastIndex)
+                    } else {
+                        folders?.showCounter(counterName)
+                        refreshFilter()
+                    }
                     observeNewCounter(counterName)
-                    listObserver.onItemAdded(position)
+                    listObserver.onItemAdded(listPosition(counterName))
                 }
             }
 
@@ -109,12 +149,15 @@ class EntryListViewAdapter(
                 cancelFilter()
                 val position = counters.indexOf(counterName)
                 counters.removeAt(position)
-                filteredCounters.removeAt(position)
+
                 if (currentSelectedCounterName == counterName) {
                     currentSelectedCounterName = null
                 }
-                activity.runOnUiThread {
+                if (folders == null) {
+                    filteredCounters.removeAt(position)
                     notifyItemRemoved(position)
+                } else {
+                    refreshFilter()
                 }
             }
 
@@ -122,14 +165,16 @@ class EntryListViewAdapter(
                 cancelFilter()
                 val position = counters.indexOf(oldName)
                 counters[position] = newName
-                filteredCounters[position] = newName
-                activity.runOnUiThread {
-                    // passing a second parameter disables the disappear+appear animation
+                if (folders == null) {
+                    filteredCounters[position] = newName
                     notifyItemChanged(position, Unit)
+                } else {
+                    folders?.showCounter(newName)
+                    refreshFilter()
                 }
                 if (currentSelectedCounterName == oldName) {
                     currentSelectedCounterName = newName
-                    listObserver.onSelectedItemUpdated(position, viewModel.getCounterSummary(newName).value)
+                    listObserver.onSelectedItemUpdated(listPosition(newName), viewModel.getCounterSummary(newName).value)
                 }
 
             }
@@ -155,12 +200,19 @@ class EntryListViewAdapter(
 
     fun applyFilter(query: String, regexEnabled: Boolean = false): Boolean {
         val update = counterFilter.update(query, regexEnabled)
-        if (update == CounterFilter.Update.Changed) refreshFilter()
+        if (update == CounterFilter.Update.Changed) {
+            refreshFilter()
+            if (folders != null) activity.binding.recycler.scrollToPosition(0)
+        }
         return update != CounterFilter.Update.Invalid
     }
 
     private fun refreshFilter() {
-        filteredCounters = counterFilter.filter(counters)
+        val folder = activeFolder
+        val listing = folder?.list(counters)
+        folderAdapter.names = listing?.folders.orEmpty()
+        filteredCounters = listing?.counters ?: counterFilter.filter(counters)
+        listObserver.onFolderChanged(folder?.title, folder != null && folder.path.isNotEmpty())
         notifyDataSetChanged()
     }
 
@@ -209,12 +261,12 @@ class EntryListViewAdapter(
 
     fun selectCounter(counter: CounterSummary) {
         currentSelectedCounterName = counter.name
-        listObserver.onItemSelected(counters.indexOf(counter.name), counter)
+        listObserver.onItemSelected(listPosition(counter.name), counter)
     }
 
     override fun onViewAttachedToWindow(holder: EntryViewHolder) {
         super.onViewAttachedToWindow(holder)
-        if (counters.size > 1 && !viewModel.isTutorialShown(Tutorial.DRAG)) {
+        if (canDrag() && filteredCounters.size > 1 && !viewModel.isTutorialShown(Tutorial.DRAG)) {
             viewModel.setTutorialShown(Tutorial.DRAG)
             showDragTutorial(holder)
         }
@@ -239,21 +291,12 @@ class EntryListViewAdapter(
     override fun onBindViewHolder(holder: EntryViewHolder, position: Int) {
         val counterName = filteredCounters[position]
         val counter = viewModel.getCounterSummary(counterName).value
-        holder.onBind(counter)
+        holder.onBind(counter, displayName(counterName))
     }
 
     override fun onMove(fromPosition: Int, toPosition: Int) {
-        if (fromPosition < toPosition) {
-            for (i in fromPosition until toPosition) {
-                Collections.swap(counters, i, i + 1)
-                Collections.swap(filteredCounters, i, i + 1)
-            }
-        } else {
-            for (i in fromPosition downTo toPosition + 1) {
-                Collections.swap(counters, i, i - 1)
-                Collections.swap(filteredCounters, i, i - 1)
-            }
-        }
+        if (fromPosition !in filteredCounters.indices || toPosition !in filteredCounters.indices) return
+        filteredCounters.add(toPosition, filteredCounters.removeAt(fromPosition))
         notifyItemMoved(fromPosition, toPosition)
         // Do not store individual movements, store the final result in `onDragEnd`
     }
@@ -267,9 +310,11 @@ class EntryListViewAdapter(
     }
 
     override fun onDragEnd(viewHolder: RecyclerView.ViewHolder?) {
-        assert(counters == filteredCounters) // do not save if the lists are out of sync
-        viewModel.saveCounterOrder(counters)
+        counters = reorderVisibleCounters(counters, filteredCounters)
+        viewModel.saveCounterOrder(counters.toList())
     }
+
+    fun firstVisibleCounter() = filteredCounters.firstOrNull()
 
     fun canDrag(): Boolean {
         return counterFilter.isEmpty

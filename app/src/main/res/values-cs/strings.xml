@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Virtuální složky</string>
+    <string name="virtual_folders_description">Seskupit počítadla podle názvu. Například Zdraví%1$sVoda se zobrazí jako Voda ve složce Zdraví.</string>
+    <string name="folder_separator">Oddělovač složek</string>
+    <string name="folder_separator_value">Oddělovač složek (%1$s)</string>
+    <string name="folder_separator_required">Zadejte oddělovač</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">Zadat název počítadla</string>
     <string name="already_exists">Počítadlo s tímto názvem již existuje</string>

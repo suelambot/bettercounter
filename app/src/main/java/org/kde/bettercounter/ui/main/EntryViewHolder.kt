@@ -15,7 +15,7 @@ class EntryViewHolder(
     private val onDragRequest: (EntryViewHolder) -> Boolean
 ) : RecyclerView.ViewHolder(binding.root) {
 
-    fun onBind(counter: CounterSummary) {
+    fun onBind(counter: CounterSummary, displayName: String) {
         binding.root.setBackgroundColor(counter.color.colorInt)
         val rippleRes = CounterColors.getInstance(binding.root.context).getRippleDrawableRes(counter.color)
         if (rippleRes != null) {
@@ -35,7 +35,7 @@ class EntryViewHolder(
         binding.decreaseButton?.setOnClickListener { onDecrement(counter) }
         binding.draggableArea.setOnClickListener { onClickListener(counter) }
         binding.draggableArea.setOnLongClickListener { onDragRequest(this) }
-        binding.nameText.text = counter.name
+        binding.nameText.text = displayName
         binding.countText.text = counter.getFormattedCount()
 
         val checkDrawable = if (counter.isGoalMet()) R.drawable.ic_check else 0

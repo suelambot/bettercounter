@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">虚拟文件夹</string>
+    <string name="virtual_folders_description">按名称对计数器分组。例如，“健康%1$s饮水”会在“健康”文件夹中显示为“饮水”。</string>
+    <string name="folder_separator">文件夹分隔符</string>
+    <string name="folder_separator_value">文件夹分隔符（%1$s）</string>
+    <string name="folder_separator_required">请输入分隔符</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">为计数器设置一个名称吧</string>
     <string name="already_exists">这个名称的计数器已经存在了</string>

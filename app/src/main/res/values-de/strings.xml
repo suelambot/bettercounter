@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Virtuelle Ordner</string>
+    <string name="virtual_folders_description">Zähler nach Namen gruppieren. Zum Beispiel erscheint Gesundheit%1$sWasser als Wasser im Ordner Gesundheit.</string>
+    <string name="folder_separator">Ordnertrennzeichen</string>
+    <string name="folder_separator_value">Ordnertrennzeichen (%1$s)</string>
+    <string name="folder_separator_required">Geben Sie ein Trennzeichen ein</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">Geben Sie dem Zähler einen Namen</string>
     <string name="already_exists">Ein Zähler mit diesem Namen existiert bereits</string>

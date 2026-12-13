@@ -22,6 +22,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -72,6 +73,16 @@ class MainActivity : AppCompatActivity() {
     private var extraBottomPaddingForNavigationInset = 0
     private var intervalOverride: Interval? = null
     private var sheetIsExpanding = false
+    private val folderBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            if (::searchMenuItem.isInitialized && searchMenuItem.isActionViewExpanded) {
+                searchMenuItem.collapseActionView()
+            } else {
+                entryViewAdapter.goUp()
+            }
+        }
+    }
+
     private val onBackPressedCloseSheetCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
             if (sheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED) {
@@ -135,6 +146,7 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
+        onBackPressedDispatcher.addCallback(folderBack)
         onBackPressedDispatcher.addCallback(onBackPressedCloseSheetCallback)
 
         // Create counter dialog
@@ -143,7 +155,27 @@ class MainActivity : AppCompatActivity() {
 
         // Counter list
         // ------------
-        entryViewAdapter = EntryListViewAdapter(this, viewModel, object : EntryListViewAdapter.EntryListObserver {
+        binding.folderPath.setOnClickListener { entryViewAdapter.goUp() }
+        val initialPath = savedInstanceState?.getStringArrayList("folderPath").orEmpty()
+        entryViewAdapter = EntryListViewAdapter(this, viewModel, initialPath, object : EntryListViewAdapter.EntryListObserver {
+            override fun onFolderChanged(title: String?, canGoUp: Boolean) {
+                folderBack.isEnabled = canGoUp
+                binding.folderPath.apply {
+                    visibility = if (title == null) View.GONE else View.VISIBLE
+                    text = title
+                    setCompoundDrawablesRelativeWithIntrinsicBounds(
+                        if (canGoUp) R.drawable.ic_folder_left else 0, 0, 0, 0
+                    )
+                    isClickable = canGoUp
+                    isFocusable = canGoUp
+                }
+            }
+
+            override fun onNavigate() {
+                hideBottomSheet()
+                binding.recycler.scrollToPosition(0)
+            }
+
             override fun cancelFilter() {
                 val searchView = searchMenuItem.actionView as SearchView
                 searchView.setQuery("", false)
@@ -155,7 +187,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onSelectedItemUpdated(position: Int, counter: CounterSummary) {
-                binding.detailsTitle.text = counter.name
+                binding.detailsTitle.text = entryViewAdapter.displayName(counter.name)
                 val interval = intervalOverride ?: counter.interval.toChartDisplayableInterval()
                 val adapter = ChartsAdapter(this@MainActivity, viewModel, counter, interval,
                     onIntervalChange = { newInterval ->
@@ -203,7 +235,7 @@ class MainActivity : AppCompatActivity() {
                 onSelectedItemUpdated(position, counter)
             }
         })
-        binding.recycler.adapter = entryViewAdapter
+        binding.recycler.adapter = ConcatAdapter(entryViewAdapter.folderAdapter, entryViewAdapter)
         binding.recycler.layoutManager = LinearLayoutManager(this)
 
         binding.charts.layoutManager = LinearLayoutManager(this, RecyclerView.HORIZONTAL, false).apply {
@@ -299,8 +331,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putStringArrayList("folderPath", ArrayList(entryViewAdapter.folderPath))
+        super.onSaveInstanceState(outState)
+    }
+
     override fun onResume() {
         super.onResume()
+        entryViewAdapter.updateFolderSettings()
         if (::searchMenuItem.isInitialized) {
             updateSearchMode(searchMenuItem.actionView as SearchView)
         }
@@ -329,23 +367,23 @@ class MainActivity : AppCompatActivity() {
                 activityLauncherWithCountersRefresh.launch(Intent(this, SettingsActivity::class.java))
             }
             R.id.show_tutorial -> {
-                if (viewModel.getCounterList().isEmpty()) {
+                val name = entryViewAdapter.firstVisibleCounter()
+                if (name == null) {
                     Snackbar.make(binding.recycler, getString(R.string.no_counters), Snackbar.LENGTH_LONG).show()
-                } else {
-                    binding.recycler.scrollToPosition(0)
-                    val holder = binding.recycler.findViewHolderForAdapterPosition(0) as EntryViewHolder
+                    return true
+                }
+                val position = entryViewAdapter.folderAdapter.itemCount
+                binding.recycler.scrollToPosition(position)
+                binding.recycler.post {
+                    val holder = binding.recycler.findViewHolderForAdapterPosition(position) as? EntryViewHolder
+                        ?: return@post
                     entryViewAdapter.showDragTutorial(holder) {
                         entryViewAdapter.showPickDateTutorial(holder) {
                             viewModel.unsetTutorialShown(Tutorial.CHANGE_GRAPH_INTERVAL)
                             if (sheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED) {
-                                // Re-trigger the tutorial on the selected counter
                                 showChangeGraphIntervalTutorial()
-                            } else {
-                                // Select the first counter
-                                val firstCounterName = viewModel.getCounterList().firstOrNull()
-                                    ?: return@showPickDateTutorial
-                                val counter = viewModel.getCounterSummary(firstCounterName).value
-                                entryViewAdapter.selectCounter(counter)
+                            } else if (entryViewAdapter.firstVisibleCounter() == name) {
+                                entryViewAdapter.selectCounter(viewModel.getCounterSummary(name).value)
                             }
                         }
                     }
@@ -425,7 +463,7 @@ class MainActivity : AppCompatActivity() {
         binding.fab.setOnClickListener {
             binding.fab.visibility = View.GONE
             CounterSettingsDialogBuilder(this@MainActivity, viewModel)
-                .forNewCounter()
+                .forNewCounter(entryViewAdapter.newCounterPrefix)
                 .setOnSaveListener { counterMetadata ->
                     viewModel.addCounter(counterMetadata)
                 }

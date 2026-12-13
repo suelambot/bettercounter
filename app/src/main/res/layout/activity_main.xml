@@ -32,6 +32,21 @@
             android:textColor="?attr/colorError"
             android:visibility="gone" />
 
+        <TextView
+            android:id="@+id/folderPath"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="center_vertical"
+            android:drawablePadding="12dp"
+            android:background="@color/colorDarkBackground"
+            android:foreground="?attr/selectableItemBackground"
+            android:textAppearance="?attr/textAppearanceListItem"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.recyclerview.widget.RecyclerView

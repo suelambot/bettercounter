@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Sanal klasörler</string>
+    <string name="virtual_folders_description">Sayaçları ada göre grupla. Örneğin, Sağlık%1$sSu sayacı Sağlık klasöründe Su olarak görünür.</string>
+    <string name="folder_separator">Klasör ayırıcı</string>
+    <string name="folder_separator_value">Klasör ayırıcı (%1$s)</string>
+    <string name="folder_separator_required">Bir ayırıcı girin</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">Sayaca bir ad ver</string>
     <string name="already_exists">Bu ada sahip bir sayaç zaten mevcut</string>

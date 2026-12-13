@@ -155,6 +155,8 @@ class MainActivityViewModel(val application: Application) {
         repo.setMinusButtonShown(hidden)
     }
 
+    fun folderSeparator(): String? = if (repo.isVirtualFoldersEnabled()) repo.getFolderSeparator() else null
+
     fun isRegexSearchEnabled(): Boolean = repo.isRegexSearchEnabled()
 
     fun isKeepScreenOnEnabled(): Boolean {

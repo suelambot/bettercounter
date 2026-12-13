@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Dossiers virtuels</string>
+    <string name="virtual_folders_description">Regrouper les compteurs par nom. Par exemple, Santé%1$sEau apparaît sous le nom Eau dans le dossier Santé.</string>
+    <string name="folder_separator">Séparateur de dossiers</string>
+    <string name="folder_separator_value">Séparateur de dossiers (%1$s)</string>
+    <string name="folder_separator_required">Saisissez un séparateur</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">Le nom ne peut pas être vide</string>
     <string name="already_exists">Un compteur existe déjà avec ce nom</string>

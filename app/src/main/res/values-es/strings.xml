@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Carpetas virtuales</string>
+    <string name="virtual_folders_description">Agrupar los contadores por nombre. Por ejemplo, Salud%1$sAgua aparece como Agua en la carpeta Salud.</string>
+    <string name="folder_separator">Separador de carpetas</string>
+    <string name="folder_separator_value">Separador de carpetas (%1$s)</string>
+    <string name="folder_separator_required">Introduce un separador</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">El nombre no puede estar vacío</string>
     <string name="already_exists">Ya existe un contador con este nombre</string>

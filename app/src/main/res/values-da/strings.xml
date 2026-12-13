@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Virtuelle mapper</string>
+    <string name="virtual_folders_description">Gruppér tællere efter navn. For eksempel vises Sundhed%1$sVand som Vand i mappen Sundhed.</string>
+    <string name="folder_separator">Mappeseparator</string>
+    <string name="folder_separator_value">Mappeseparator (%1$s)</string>
+    <string name="folder_separator_required">Indtast en separator</string>
     <string name="app_name">BedreTæller</string>
     <string name="name_cant_be_blank">Giv tælleren et navn</string>
     <string name="already_exists">Der findes allerede en tæller med dette navn</string>

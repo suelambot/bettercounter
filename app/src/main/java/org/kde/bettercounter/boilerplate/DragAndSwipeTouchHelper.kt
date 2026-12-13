@@ -24,6 +24,12 @@ class DragAndSwipeTouchHelper(private val mAdapter: ListGesturesCallback) :
         // no-op
     }
 
+    override fun canDropOver(
+        recyclerView: RecyclerView,
+        current: RecyclerView.ViewHolder,
+        target: RecyclerView.ViewHolder,
+    ): Boolean = current.bindingAdapter === target.bindingAdapter
+
     override fun onMove(
         recyclerView: RecyclerView,
         viewHolder: RecyclerView.ViewHolder,

@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Виртуальные папки</string>
+    <string name="virtual_folders_description">Группировать счетчики по имени. Например, счетчик «Здоровье%1$sВода» отображается как «Вода» в папке «Здоровье».</string>
+    <string name="folder_separator">Разделитель папок</string>
+    <string name="folder_separator_value">Разделитель папок (%1$s)</string>
+    <string name="folder_separator_required">Введите разделитель</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">Укажите название счетчика</string>
     <string name="already_exists">Счетчик с таким именем уже существует</string>

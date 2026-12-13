@@ -20,6 +20,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import org.kde.bettercounter.R
 import org.kde.bettercounter.databinding.CounterSettingsBinding
+import org.kde.bettercounter.logic.isCounterNameMissing
 import org.kde.bettercounter.persistence.CounterMetadata
 import org.kde.bettercounter.persistence.CounterSummary
 import org.kde.bettercounter.persistence.Interval
@@ -33,6 +34,7 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
     private val colorAdapter = ColorAdapter(context)
     private var onSaveListener: (counterMetadata: CounterMetadata) -> Unit = { _ -> }
     private var previousName: String? = null
+    private var folderPrefix = ""
     private var goal = 0
 
     init {
@@ -146,8 +148,13 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
         }
     }
 
-    fun forNewCounter(): CounterSettingsDialogBuilder {
+    fun forNewCounter(prefix: String = ""): CounterSettingsDialogBuilder {
         builder.setTitle(R.string.add_counter)
+        folderPrefix = prefix
+        if (prefix.isNotEmpty()) {
+            binding.nameEdit.setText(prefix)
+            binding.nameEdit.setSelection(binding.nameEdit.length())
+        }
         binding.fakeSpinnerInterval.setText(Interval.DEFAULT.toHumanReadableResourceId())
         binding.spinnerInterval.setSelection(intervalAdapter.positionOf(Interval.DEFAULT))
         updateGoalText()
@@ -189,7 +196,7 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val name = binding.nameEdit.text.toString().trim()
             when {
-                name.isBlank() -> {
+                isCounterNameMissing(name, folderPrefix) -> {
                     binding.nameEdit.error = context.getString(R.string.name_cant_be_blank)
                 }
                 name != previousName && viewModel.counterExists(name) -> {
@@ -208,7 +215,7 @@ class CounterSettingsDialogBuilder(private val context: Context, private val vie
                 }
             }
         }
-        if (binding.nameEdit.text.isNullOrEmpty()) {
+        if (previousName == null) {
             binding.nameEdit.requestFocus()
             dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         }

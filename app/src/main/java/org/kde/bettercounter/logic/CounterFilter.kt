@@ -13,6 +13,7 @@ internal class CounterFilter {
     private var regex: Regex? = null
 
     val isEmpty: Boolean get() = query.isEmpty()
+    val isBlank: Boolean get() = query.isBlank()
 
     fun update(query: String, regexEnabled: Boolean = false): Update {
         val useRegex = regexEnabled && query.isNotBlank()

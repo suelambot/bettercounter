@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Carpetes virtuals</string>
+    <string name="virtual_folders_description">Agrupa els comptadors pel nom. Per exemple, Salut%1$sAigua apareix com a Aigua a la carpeta Salut.</string>
+    <string name="folder_separator">Separador de carpetes</string>
+    <string name="folder_separator_value">Separador de carpetes (%1$s)</string>
+    <string name="folder_separator_required">Introduïu un separador</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">El nom no pot ser buit</string>
     <string name="already_exists">Ja existeix un comptador amb aquest nom</string>
