@@ -7,6 +7,7 @@ import android.provider.MediaStore
 import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
+import android.widget.EditText
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
@@ -68,6 +69,35 @@ class SettingsActivity : AppCompatActivity() {
         }
         window.setKeepScreenOn(binding.switchKeepScreenOn.isChecked)
 
+        binding.switchVirtualFolders.isChecked = viewModel.isVirtualFoldersEnabled()
+        binding.switchVirtualFolders.setOnCheckedChangeListener { _, enabled ->
+            viewModel.setVirtualFoldersEnabled(enabled)
+        }
+        updateFolderSeparator()
+        binding.buttonFolderSeparator.setOnClickListener {
+            val input = EditText(this).apply {
+                setSingleLine()
+                setText(viewModel.getFolderSeparator())
+                selectAll()
+            }
+            val dialog = MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.folder_separator)
+                .setView(input)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.save, null)
+                .show()
+            dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val separator = input.text.toString()
+                if (separator.isBlank()) {
+                    input.error = getString(R.string.folder_separator_required)
+                } else {
+                    viewModel.setFolderSeparator(separator)
+                    updateFolderSeparator()
+                    dialog.dismiss()
+                }
+            }
+        }
+
         // First hour of day
         binding.buttonChangeFirstHourOfDay.setOnClickListener {
             var currentSelection = FirstHourOfDay.get()
@@ -109,6 +139,12 @@ class SettingsActivity : AppCompatActivity() {
     override fun onPause() {
         window.setKeepScreenOn(false)
         super.onPause()
+    }
+
+    private fun updateFolderSeparator() {
+        val separator = viewModel.getFolderSeparator()
+        binding.buttonFolderSeparator.text = getString(R.string.folder_separator_value, separator)
+        binding.switchVirtualFolders.text = getString(R.string.virtual_folders_description, separator)
     }
 
     private fun updateFirstHourOfDayText() {

@@ -86,6 +86,28 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:text="@string/virtual_folders"
+                android:textAppearance="?attr/textAppearanceHeadline6"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchVirtualFolders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="@string/virtual_folders_description" />
+
+            <Button
+                android:id="@+id/buttonFolderSeparator"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                tools:text="@string/folder_separator_value" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:text="@string/first_hour_of_day_title"
                 android:textAppearance="?attr/textAppearanceHeadline6"
                 android:layout_marginTop="24dp"

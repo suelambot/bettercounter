@@ -20,6 +20,9 @@ const val AUTO_EXPORT_ENABLED_KEY = "auto_export_enabled"
 const val AVERAGE_CALCULATION_MODE_KEY = "average_calculation_mode"
 const val AUTO_EXPORT_FILE_URI_KEY = "auto_export_file_uri"
 private const val REGEX_SEARCH_KEY = "regex_search"
+private const val VIRTUAL_FOLDERS_ENABLED_KEY = "virtual_folders_enabled"
+private const val FOLDER_SEPARATOR_KEY = "folder_separator"
+private const val DEFAULT_FOLDER_SEPARATOR = "/"
 const val KEEP_SCREEN_ON_KEY = "keep_screen_on"
 const val SHOW_MINUS_BUTTON_KEY = "show_minus_button"
 
@@ -169,6 +172,19 @@ class Repository(
 
     fun setRegexSearch(enabled: Boolean) {
         sharedPref.edit { putBoolean(REGEX_SEARCH_KEY, enabled) }
+    }
+
+    fun isVirtualFoldersEnabled() = sharedPref.getBoolean(VIRTUAL_FOLDERS_ENABLED_KEY, false)
+
+    fun setVirtualFoldersEnabled(enabled: Boolean) {
+        sharedPref.edit { putBoolean(VIRTUAL_FOLDERS_ENABLED_KEY, enabled) }
+    }
+
+    fun getFolderSeparator(): String =
+        sharedPref.getString(FOLDER_SEPARATOR_KEY, null)?.takeIf { it.isNotBlank() } ?: DEFAULT_FOLDER_SEPARATOR
+
+    fun setFolderSeparator(separator: String) {
+        sharedPref.edit { putString(FOLDER_SEPARATOR_KEY, separator) }
     }
 
     fun isKeepScreenOnEnabled(): Boolean {

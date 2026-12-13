@@ -30,6 +30,14 @@ class SettingsViewModel(application: Application) {
         repo.setRegexSearch(enabled)
     }
 
+    fun isVirtualFoldersEnabled() = repo.isVirtualFoldersEnabled()
+
+    fun getFolderSeparator() = repo.getFolderSeparator()
+
+    fun setVirtualFoldersEnabled(enabled: Boolean) = repo.setVirtualFoldersEnabled(enabled)
+
+    fun setFolderSeparator(separator: String) = repo.setFolderSeparator(separator)
+
     fun isKeepScreenOnEnabled(): Boolean {
         return repo.isKeepScreenOnEnabled()
     }

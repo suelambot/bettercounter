@@ -1,4 +1,9 @@
 <resources>
+    <string name="virtual_folders">Virtual folders</string>
+    <string name="virtual_folders_description">Group counters by name. For example, Health%1$sWater appears as Water in the Health folder.</string>
+    <string name="folder_separator">Folder separator</string>
+    <string name="folder_separator_value">Folder separator (%1$s)</string>
+    <string name="folder_separator_required">Enter a separator</string>
     <string name="app_name">BetterCounter</string>
     <string name="name_cant_be_blank">Give the counter a name</string>
     <string name="already_exists">A counter with this name already exists</string>
