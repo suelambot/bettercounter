@@ -30,6 +30,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCa
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import io.github.douglasjunior.androidSimpleTooltip.SimpleTooltip
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.kde.bettercounter.R
@@ -66,6 +67,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var entryViewAdapter: EntryListViewAdapter
     private lateinit var sheetBehavior: BottomSheetBehavior<LinearLayout>
     private lateinit var searchMenuItem: MenuItem
+    private var regexSearchEnabled = false
+    private var regexErrorJob: Job? = null
     private var extraBottomPaddingForNavigationInset = 0
     private var intervalOverride: Interval? = null
     private var sheetIsExpanding = false
@@ -230,6 +233,7 @@ class MainActivity : AppCompatActivity() {
         menu.findItem(R.id.show_minus_button).isChecked = viewModel.isMinusButtonShown()
         val searchView = searchMenuItem.actionView as SearchView
 
+        updateSearchMode(searchView)
         searchView.setOnQueryTextFocusChangeListener { _, focus ->
             if (focus) {
                 hideBottomSheet()
@@ -244,7 +248,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onQueryTextChange(newText: String?): Boolean {
-                entryViewAdapter.applyFilter(newText.orEmpty())
+                filterCounters(newText.orEmpty())
                 return true
             }
         })
@@ -255,7 +259,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onMenuItemActionCollapse(item: MenuItem): Boolean {
-                entryViewAdapter.applyFilter("") // Clear filter when search is closed
+                filterCounters("") // Clear filter when search is closed
                 return true
             }
         })
@@ -277,8 +281,30 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun updateSearchMode(searchView: SearchView) {
+        val enabled = viewModel.isRegexSearchEnabled()
+        if (enabled != regexSearchEnabled) {
+            regexSearchEnabled = enabled
+            filterCounters(searchView.query.toString())
+        }
+    }
+
+    private fun filterCounters(query: String) {
+        regexErrorJob?.cancel()
+        binding.regexError.visibility = View.GONE
+        val error = entryViewAdapter.applyFilter(query, regexSearchEnabled) ?: return
+        regexErrorJob = lifecycleScope.launch {
+            delay(400)
+            binding.regexError.text = getString(R.string.regex_search_error, error)
+            binding.regexError.visibility = View.VISIBLE
+        }
+    }
+
     override fun onResume() {
         super.onResume()
+        if (::searchMenuItem.isInitialized) {
+            updateSearchMode(searchMenuItem.actionView as SearchView)
+        }
         window.setKeepScreenOn(viewModel.isKeepScreenOnEnabled())
     }
 

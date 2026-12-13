@@ -24,6 +24,12 @@ class SettingsViewModel(application: Application) {
         repo.setAutoExportFileUri(uriString)
     }
 
+    fun isRegexSearchEnabled(): Boolean = repo.isRegexSearchEnabled()
+
+    fun setRegexSearch(enabled: Boolean) {
+        repo.setRegexSearch(enabled)
+    }
+
     fun isKeepScreenOnEnabled(): Boolean {
         return repo.isKeepScreenOnEnabled()
     }

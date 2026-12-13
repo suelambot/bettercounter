@@ -21,6 +21,7 @@ import org.kde.bettercounter.databinding.CompactFragmentEntryBinding
 import org.kde.bettercounter.databinding.FragmentEntryBinding
 import org.kde.bettercounter.persistence.CounterSummary
 import org.kde.bettercounter.persistence.Tutorial
+import org.kde.bettercounter.logic.CounterFilter
 import org.kde.bettercounter.logic.DataAggregation
 import java.util.Calendar
 import java.util.Collections
@@ -50,7 +51,7 @@ class EntryListViewAdapter(
     private val inflater: LayoutInflater = LayoutInflater.from(activity)
     private var counters: MutableList<String> = mutableListOf()
     private var filteredCounters: MutableList<String> = mutableListOf()
-    private var filterQuery: String = ""
+    private val counterFilter = CounterFilter()
 
     override fun getItemCount(): Int = filteredCounters.size
 
@@ -85,8 +86,7 @@ class EntryListViewAdapter(
             override fun onInitialCountersLoaded() {
                 activity.runOnUiThread {
                     counters = viewModel.getCounterList().toMutableList()
-                    filteredCounters = counters.toMutableList()
-                    notifyDataSetChanged()
+                    refreshFilter()
                     for (counterName in counters) {
                         observeNewCounter(counterName)
                     }
@@ -149,27 +149,23 @@ class EntryListViewAdapter(
     }
 
     private fun cancelFilter() {
-        if (filterQuery != "") {
-            filterQuery = ""
-            filteredCounters = counters.toMutableList()
-            notifyDataSetChanged()
-        }
+        applyFilter("")
         listObserver.cancelFilter()
     }
 
-    fun applyFilter(query: String) {
-        if (query == filterQuery) {
-            return
+    fun applyFilter(query: String, regexEnabled: Boolean = false): String? {
+        return when (val update = counterFilter.update(query, regexEnabled)) {
+            is CounterFilter.Update.Invalid -> update.description
+            CounterFilter.Update.Unchanged -> null
+            CounterFilter.Update.Changed -> {
+                refreshFilter()
+                null
+            }
         }
-        filterQuery = query
-        if (filterQuery.isBlank()) {
-            filteredCounters = counters.toMutableList()
-        } else {
-            val lowerCaseQuery = query.trim().lowercase()
-            filteredCounters = counters.asSequence().filter {
-                it.lowercase().contains(lowerCaseQuery)
-            }.toMutableList()
-        }
+    }
+
+    private fun refreshFilter() {
+        filteredCounters = counterFilter.filter(counters)
         notifyDataSetChanged()
     }
 
@@ -281,6 +277,6 @@ class EntryListViewAdapter(
     }
 
     fun canDrag(): Boolean {
-        return filterQuery.isEmpty()
+        return counterFilter.isEmpty
     }
 }

@@ -19,6 +19,18 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@color/colorLightBackground" />
 
+        <TextView
+            android:id="@+id/regexError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:background="@color/colorLightBackground"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp"
+            android:textColor="?attr/colorError"
+            android:visibility="gone" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.recyclerview.widget.RecyclerView

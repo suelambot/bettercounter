@@ -72,6 +72,9 @@
     <string name="average_calculation_settings">平均值计算</string>
     <string name="average_mode_first_to_last">从第一次到最后一次的平均值</string>
     <string name="average_mode_first_to_now">从第一次到现在的平均值</string>
+    <string name="regex_search">正则表达式搜索</string>
+    <string name="regex_search_description">使用正则表达式筛选计数器名称。</string>
+    <string name="regex_search_error">无效的正则表达式：%1$s</string>
     <string name="search">筛选</string>
     <string name="first_hour_of_day_title">每日首个小时</string>
     <string name="first_hour_of_day_text">每日开始于 %s</string>

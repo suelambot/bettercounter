@@ -155,6 +155,8 @@ class MainActivityViewModel(val application: Application) {
         repo.setMinusButtonShown(hidden)
     }
 
+    fun isRegexSearchEnabled(): Boolean = repo.isRegexSearchEnabled()
+
     fun isKeepScreenOnEnabled(): Boolean {
         return repo.isKeepScreenOnEnabled()
     }

@@ -55,6 +55,11 @@ class SettingsActivity : AppCompatActivity() {
         }
         updateAutoExportFileButtonVisibility(binding.switchAutoExport.isChecked)
 
+        binding.switchRegexSearch.isChecked = viewModel.isRegexSearchEnabled()
+        binding.switchRegexSearch.setOnCheckedChangeListener { _, isChecked ->
+            viewModel.setRegexSearch(isChecked)
+        }
+
         // Keep screen on
         binding.switchKeepScreenOn.isChecked = viewModel.isKeepScreenOnEnabled()
         binding.switchKeepScreenOn.setOnCheckedChangeListener { _, isChecked ->
