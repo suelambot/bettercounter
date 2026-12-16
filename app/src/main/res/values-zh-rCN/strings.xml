@@ -75,4 +75,13 @@
     <string name="search">筛选</string>
     <string name="first_hour_of_day_title">每日首个小时</string>
     <string name="first_hour_of_day_text">每日开始于 %s</string>
+    <string name="show_chart">显示图表</string>
+    <string name="increase_history">增加记录</string>
+    <string name="show_history">显示增加记录</string>
+    <string name="history_elapsed">间隔时间</string>
+    <string name="history_total">总时间</string>
+    <string name="history_empty">暂无增加记录</string>
+    <string name="history_minutes">%1$d 分钟</string>
+    <string name="history_hours">%1$d 小时 %2$d 分钟</string>
+    <string name="history_under_minute">不到 1 分钟</string>
 </resources>

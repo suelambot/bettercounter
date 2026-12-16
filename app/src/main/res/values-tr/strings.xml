@@ -76,4 +76,13 @@
     <string name="search">Filtrele</string>
     <string name="first_hour_of_day_title">Günün ilk saati</string>
     <string name="first_hour_of_day_text">Gün %s\'te başlar</string>
+    <string name="show_chart">Grafiği göster</string>
+    <string name="increase_history">Artış geçmişi</string>
+    <string name="show_history">Artış geçmişini göster</string>
+    <string name="history_elapsed">Geçen süre</string>
+    <string name="history_total">Toplam süre</string>
+    <string name="history_empty">Henüz artış yok</string>
+    <string name="history_minutes">%1$d dk</string>
+    <string name="history_hours">%1$d sa %2$d dk</string>
+    <string name="history_under_minute">&lt;1 dk</string>
 </resources>

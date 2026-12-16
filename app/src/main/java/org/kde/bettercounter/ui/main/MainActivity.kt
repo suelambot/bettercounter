@@ -48,6 +48,7 @@ import org.kde.bettercounter.persistence.Interval
 import org.kde.bettercounter.persistence.Tutorial
 import org.kde.bettercounter.ui.chart.ChartHolder
 import org.kde.bettercounter.ui.chart.ChartsAdapter
+import org.kde.bettercounter.ui.chart.HistoryHolder
 import org.kde.bettercounter.ui.editdialog.CounterSettingsDialogBuilder
 import org.kde.bettercounter.ui.settings.SettingsActivity
 import org.kde.bettercounter.ui.widget.WidgetProvider
@@ -62,6 +63,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private val viewModel: MainActivityViewModel by lazy { MainActivityViewModel(application) }
+    private val historyHolder by lazy { HistoryHolder(binding.history) }
     internal val binding: ActivityMainBinding by lazy { ActivityMainBinding.inflate(layoutInflater) }
     private lateinit var entryViewAdapter: EntryListViewAdapter
     private lateinit var sheetBehavior: BottomSheetBehavior<LinearLayout>
@@ -110,6 +112,7 @@ class MainActivity : AppCompatActivity() {
                 } else if (newState == BottomSheetBehavior.STATE_HIDDEN) {
                     onBackPressedCloseSheetCallback.isEnabled = false
                     setFabToCreate()
+                    hideHistory()
                     entryViewAdapter.clearItemSelected()
                 }
             }
@@ -190,6 +193,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 )
+                hideHistory()
                 binding.charts.swapAdapter(adapter, true)
                 binding.charts.scrollToPosition(adapter.itemCount - 1) // Select the latest chart
             }
@@ -208,13 +212,35 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.charts.isNestedScrollingEnabled = false
-        PagerSnapHelper().attachToRecyclerView(binding.charts) // Scroll one by one
+        PagerSnapHelper().attachToRecyclerView(binding.charts)
+        binding.toggleHistory.setOnClickListener {
+            if (binding.history.root.visibility == View.VISIBLE) {
+                hideHistory()
+            } else {
+                val adapter = binding.charts.adapter as? ChartsAdapter ?: return@setOnClickListener
+                historyHolder.start(lifecycleScope, adapter.allEntriesFlow)
+                // Keep the graph measured and at the selected period behind the table.
+                binding.charts.visibility = View.INVISIBLE
+                binding.history.root.visibility = View.VISIBLE
+                binding.toggleHistory.setImageResource(R.drawable.ic_chart)
+                binding.toggleHistory.contentDescription = getString(R.string.show_chart)
+            }
+        }
 
         // Just in case it's not yet scheduled (happens when installing from Android Studio)
         WidgetProvider.scheduleHourlyUpdate(this)
 
         LocalBroadcastManager.getInstance(this)
             .registerReceiver(broadcastReceiver, IntentFilter(ACTION_REFRESH_COUNTER))
+    }
+
+    private fun hideHistory() {
+        if (binding.history.root.visibility != View.VISIBLE) return
+        historyHolder.stop()
+        binding.history.root.visibility = View.GONE
+        binding.charts.visibility = View.VISIBLE
+        binding.toggleHistory.setImageResource(R.drawable.ic_table)
+        binding.toggleHistory.contentDescription = getString(R.string.show_history)
     }
 
     override fun onDestroy() {
@@ -264,9 +290,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun showChangeGraphIntervalTutorial(onDismissListener: SimpleTooltip.OnDismissListener? = null) {
-        val adapter = binding.charts.adapter ?: return
+        val adapter = binding.charts.adapter as? ChartsAdapter ?: return
         binding.charts.scrollToPosition(adapter.itemCount - 1)
-        val holder = binding.charts.findViewHolderForAdapterPosition(adapter.itemCount - 1) as ChartHolder
+        val holder = binding.charts.findViewHolderForAdapterPosition(adapter.itemCount - 1) as? ChartHolder ?: return
         holder.showChangeGraphIntervalTutorial(onDismissListener)
         viewModel.setTutorialShown(Tutorial.CHANGE_GRAPH_INTERVAL)
     }
@@ -480,11 +506,11 @@ class MainActivity : AppCompatActivity() {
             }
             WindowInsetsCompat.CONSUMED
         }
-        val originalChartsBottomPadding = binding.charts.paddingBottom
-        ViewCompat.setOnApplyWindowInsetsListener(binding.charts) { v, windowInsets ->
+        val originalContentBottomPadding = binding.detailsContent.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(binding.detailsContent) { v, windowInsets ->
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                bottomMargin = originalChartsBottomPadding + insets.bottom
+                bottomMargin = originalContentBottomPadding + insets.bottom
             }
             WindowInsetsCompat.CONSUMED
         }

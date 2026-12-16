@@ -76,4 +76,13 @@
     <string name="search">Filtr</string>
     <string name="first_hour_of_day_title">První hodina dne</string>
     <string name="first_hour_of_day_text">Den začíná v %s</string>
+    <string name="show_chart">Zobrazit graf</string>
+    <string name="increase_history">Historie navýšení</string>
+    <string name="show_history">Zobrazit historii navýšení</string>
+    <string name="history_elapsed">Uplynulý čas</string>
+    <string name="history_total">Celkový čas</string>
+    <string name="history_empty">Počítadlo zatím nebylo navýšeno</string>
+    <string name="history_minutes">%1$d min</string>
+    <string name="history_hours">%1$d h %2$d min</string>
+    <string name="history_under_minute">&lt;1 min</string>
 </resources>

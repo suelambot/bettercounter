@@ -76,4 +76,13 @@
     <string name="search">Filter</string>
     <string name="first_hour_of_day_title">First Hour of Day</string>
     <string name="first_hour_of_day_text">The day starts at %s</string>
+    <string name="show_chart">Show graph</string>
+    <string name="increase_history">Increase history</string>
+    <string name="show_history">Show increase history</string>
+    <string name="history_elapsed">Elapsed time</string>
+    <string name="history_total">Total time</string>
+    <string name="history_empty">No increases yet</string>
+    <string name="history_minutes">%1$d m</string>
+    <string name="history_hours">%1$d h %2$d m</string>
+    <string name="history_under_minute">&lt;1 m</string>
 </resources>

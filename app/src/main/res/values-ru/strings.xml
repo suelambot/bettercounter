@@ -77,4 +77,13 @@
     <string name="search">Фильтр</string>
     <string name="first_hour_of_day_title">Первый час дня</string>
     <string name="first_hour_of_day_text">День начинается в %s</string>
+    <string name="show_chart">Показать график</string>
+    <string name="increase_history">История увеличений</string>
+    <string name="show_history">Показать историю увеличений</string>
+    <string name="history_elapsed">Прошло времени</string>
+    <string name="history_total">Общее время</string>
+    <string name="history_empty">Счётчик ещё не увеличивали</string>
+    <string name="history_minutes">%1$d мин</string>
+    <string name="history_hours">%1$d ч %2$d мин</string>
+    <string name="history_under_minute">&lt;1 мин</string>
 </resources>
